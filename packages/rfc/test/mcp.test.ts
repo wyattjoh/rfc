@@ -755,6 +755,94 @@ describe("RFC MCP agent surface", () => {
     }
   });
 
+  test("accepts bare RFC numbers and forwards them as canonical identifiers", async () => {
+    const operations: Array<unknown> = [];
+    const createClient = (async () =>
+      ({
+        sourceCacheStatus: async (rfc: string) => {
+          operations.push(`status:${rfc}`);
+          return {
+            schemaVersion: 3 as const,
+            kind: "source_cache_status" as const,
+            rfc,
+            state: "hit" as const,
+          };
+        },
+        sourceCacheRemove: async () => {
+          throw new Error("Unexpected cache call");
+        },
+        sourceText: async () => {
+          throw new Error("Unexpected source call");
+        },
+        research: async (request: ResearchRequest) => {
+          operations.push(request);
+          return stubResearchResult;
+        },
+        verifyCitation: async (request: CitationVerificationRequest) => {
+          operations.push(request);
+          return stubCitationVerification;
+        },
+        close: async () => undefined,
+        [Symbol.asyncDispose]: async () => undefined,
+      }) satisfies RfcClient) as RfcOperationDependencies["createClient"];
+    const connection = await connect(makeDependencies({ createClient }));
+    try {
+      const { tools } = await connection.client.listTools();
+      const rfcsSchema = tools.find(({ name }) => name === "rfc_research")?.inputSchema.properties
+        ?.rfcs as {
+        readonly items?: { readonly anyOf?: ReadonlyArray<{ readonly type?: string }> };
+      };
+      expect(rfcsSchema.items?.anyOf?.map(({ type }) => type)).toEqual(["string", "integer"]);
+      expect(JSON.stringify(rfcsSchema)).toContain('for example [\\"RFC9110\\", 8707]');
+
+      const research = await connection.client.callTool({
+        name: "rfc_research",
+        arguments: { questions: ["What does HTTP require?"], rfcs: [9728, 8707] },
+      });
+      expect(research.isError).not.toBe(true);
+
+      const mixed = await connection.client.callTool({
+        name: "rfc_research",
+        arguments: { questions: ["What does HTTP require?"], rfcs: ["RFC9110", 9111] },
+      });
+      expect(mixed.isError).not.toBe(true);
+
+      const citation = await connection.client.callTool({
+        name: "rfc_verify_citation",
+        arguments: {
+          rfc: 9110,
+          claim: "The client sends a request.",
+          quote: "The client MUST send a request containing the target resource.",
+        },
+      });
+      expect(citation.isError).not.toBe(true);
+
+      const status = await connection.client.callTool({
+        name: "rfc_source_cache_status",
+        arguments: { rfc: 9110 },
+      });
+      expect(status.isError).not.toBe(true);
+
+      expect(operations).toEqual([
+        { schemaVersion: 3, questions: ["What does HTTP require?"], rfcs: ["RFC9728", "RFC8707"] },
+        { schemaVersion: 3, questions: ["What does HTTP require?"], rfcs: ["RFC9110", "RFC9111"] },
+        expect.objectContaining({ rfc: "RFC9110" }),
+        "status:RFC9110",
+      ]);
+
+      for (const rfc of [0, -1, 1.5]) {
+        const rejected = await connection.client.callTool({
+          name: "rfc_research",
+          arguments: { questions: ["What does HTTP require?"], rfcs: [rfc] },
+        });
+        expect(rejected.isError).toBe(true);
+      }
+      expect(operations).toHaveLength(4);
+    } finally {
+      await connection.close();
+    }
+  });
+
   test("enforces the research input bounds before dispatching a call", async () => {
     const createClient = (async () => {
       throw new Error("A rejected research request must not construct a client");

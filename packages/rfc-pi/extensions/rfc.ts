@@ -76,6 +76,16 @@ const commandFailures = new Map<string, RfcCommandFailureDiagnostics>();
 
 const nonEmptyString = (description: string) => Type.String({ description, minLength: 1 });
 
+/**
+ * RFC identifier accepted as a string such as "RFC9110" or a bare positive
+ * integer such as 9110, matching the MCP surface.
+ */
+const rfcIdentifier = (description: string) =>
+  Type.Union([Type.String({ minLength: 1 }), Type.Integer({ minimum: 1 })], { description });
+
+const toRfcIdentifier = (value: string | number): string =>
+  typeof value === "number" ? `RFC${value}` : value;
+
 const researchParameters = Type.Object(
   {
     questions: Type.Array(nonEmptyString(descriptions.question), {
@@ -84,7 +94,7 @@ const researchParameters = Type.Object(
       maxItems: retrievalPolicy.maxQuestions,
     }),
     rfcs: Type.Optional(
-      Type.Array(nonEmptyString(descriptions.rfc), {
+      Type.Array(rfcIdentifier(descriptions.rfc), {
         description: descriptions.rfcs,
         minItems: 1,
         maxItems: retrievalPolicy.maxRequestedRfcs,
@@ -110,7 +120,7 @@ const researchParameters = Type.Object(
 
 const citationParameters = Type.Object(
   {
-    rfc: nonEmptyString(descriptions.citationRfc),
+    rfc: rfcIdentifier(descriptions.citationRfc),
     claim: nonEmptyString(descriptions.claim),
     quote: nonEmptyString(descriptions.quote),
     offset: Type.Optional(Type.Integer({ description: descriptions.offset, minimum: 0 })),
@@ -120,7 +130,7 @@ const citationParameters = Type.Object(
 
 const sourceTextParameters = Type.Object(
   {
-    rfc: nonEmptyString(descriptions.sourceRfc),
+    rfc: rfcIdentifier(descriptions.sourceRfc),
     startOffset: Type.Optional(Type.Integer({ description: descriptions.sourceStart, minimum: 0 })),
     endOffset: Type.Optional(Type.Integer({ description: descriptions.sourceEnd, minimum: 0 })),
     expectedSourceHash: Type.Optional(nonEmptyString(descriptions.expectedSourceHash)),
@@ -130,14 +140,14 @@ const sourceTextParameters = Type.Object(
 
 const rfcParameters = Type.Object(
   {
-    rfc: nonEmptyString(descriptions.cacheRfc),
+    rfc: rfcIdentifier(descriptions.cacheRfc),
   },
   { additionalProperties: false },
 );
 
 const sourceCacheRemoveParameters = Type.Object(
   {
-    rfc: nonEmptyString(descriptions.cacheRfc),
+    rfc: rfcIdentifier(descriptions.cacheRfc),
     confirm: Type.Literal(true, { description: descriptions.confirm }),
   },
   { additionalProperties: false },
@@ -404,7 +414,7 @@ export default function rfcExtension(pi: ExtensionAPI): void {
         {
           schemaVersion,
           questions,
-          ...(rfcs === undefined ? {} : { rfcs }),
+          ...(rfcs === undefined ? {} : { rfcs: rfcs.map(toRfcIdentifier) }),
           ...(searchTerms === undefined ? {} : { searchTerms }),
         },
         signal,
@@ -423,7 +433,7 @@ export default function rfcExtension(pi: ExtensionAPI): void {
       const result = await runToolCommand<CitationVerificationResult>(
         toolCallId,
         ["verify-citation"],
-        { schemaVersion, rfc, claim, quote, offset: offset ?? null },
+        { schemaVersion, rfc: toRfcIdentifier(rfc), claim, quote, offset: offset ?? null },
         signal,
       );
       return successResult(
@@ -446,7 +456,7 @@ export default function rfcExtension(pi: ExtensionAPI): void {
         [
           "source-text",
           "--rfc",
-          rfc,
+          toRfcIdentifier(rfc),
           "--format",
           "json",
           ...(startOffset === undefined ? [] : ["--start-offset", String(startOffset)]),
@@ -473,7 +483,7 @@ export default function rfcExtension(pi: ExtensionAPI): void {
     async execute(toolCallId, { rfc }, signal) {
       const result = await runToolCommand<RfcSourceCacheStatus>(
         toolCallId,
-        ["cache", "status", "--rfc", rfc, "--format", "json"],
+        ["cache", "status", "--rfc", toRfcIdentifier(rfc), "--format", "json"],
         undefined,
         signal,
       );
@@ -490,7 +500,7 @@ export default function rfcExtension(pi: ExtensionAPI): void {
     async execute(toolCallId, { rfc }, signal) {
       const result = await runToolCommand<RfcSourceCacheRemoveResult>(
         toolCallId,
-        ["cache", "remove", "--rfc", rfc, "--format", "json"],
+        ["cache", "remove", "--rfc", toRfcIdentifier(rfc), "--format", "json"],
         undefined,
         signal,
       );
