@@ -52,26 +52,28 @@ export const rfcAgentParameterDescriptions = {
   questions:
     "One to four questions, one per fact you need; each is answered independently from the same RFCs",
   question: "One self-contained question",
-  rfcs: "One to four published RFC identifiers to search, for example RFC9110; their current successors are searched too",
-  rfc: "Exact published RFC identifier, for example RFC9110",
+  rfcs: 'One to four published RFC identifiers to search, as strings or bare numbers, for example ["RFC9110", 8707]; their current successors are searched too',
+  rfc: "Exact published RFC identifier, as a string or bare number, for example RFC9110 or 9110",
   searchTerms:
     "One to four ordered topic-discovery terms for finding RFCs whose numbers you do not know; preserve caller order. Terms reach upstream logs, so never include private or user-specific details. Standard technical terms, including title words of an RFC you expect to match, are fine; never send a full question as a term unless the user explicitly chose it.",
   searchTerm:
     'Deliberate topic-discovery term sent verbatim in Datatracker query URLs and upstream logs. Matched as a literal case-insensitive substring of an RFC title or abstract, so use a short noun phrase such as "DNS over TLS"; a sentence fragment such as "DNS over TLS default port" matches nothing.',
-  citationRfc: "Exact published RFC identifier containing the quotation",
+  citationRfc:
+    "Exact published RFC identifier containing the quotation, as a string or bare number, for example RFC9110 or 9110",
   claim: "One factual claim to check",
   quote: "Exact unchanged RFC quotation",
   offset:
     "Absolute UTF-8 byte offset copied from a research quote range; omit for a unique quotation",
   sourceRfc:
-    "Exact published RFC identifier whose authoritative source text is requested, for example RFC9110",
+    "Exact published RFC identifier whose authoritative source text is requested, as a string or bare number, for example RFC9110 or 9110",
   sourceStart:
     "Inclusive absolute UTF-8 byte offset; give both startOffset and endOffset to read text",
   sourceEnd:
     "Exclusive absolute UTF-8 byte offset, as in citation provenance; give both offsets to read text",
   expectedSourceHash:
     "Hash from an earlier source-text response; reject a changed source instead of mixing pages",
-  cacheRfc: "Exact named RFC source-cache entry, for example RFC9110",
+  cacheRfc:
+    "Exact named RFC source-cache entry, as a string or bare number, for example RFC9110 or 9110",
   confirm: "Must be true to confirm removal of the named cache entry",
 } as const;
 

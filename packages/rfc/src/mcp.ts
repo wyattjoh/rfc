@@ -14,7 +14,7 @@ import {
 } from "@wyattjoh/rfc-core";
 import { McpServer, type CallToolResult } from "@modelcontextprotocol/server";
 import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
-import { Schema } from "effect";
+import { Schema, SchemaTransformation } from "effect";
 import {
   rfcAgentParameterDescriptions as descriptions,
   rfcAgentToolMetadata,
@@ -75,7 +75,7 @@ A \`current\` hit comes from the RFC that replaced the one named. Keep it distin
 
 ### rfc_research
 
-Inputs are \`questions\`, optional \`rfcs\`, and optional \`searchTerms\`; at least one of \`rfcs\` or \`searchTerms\` is required. Supply one to four ordered non-empty terms, each no longer than ${datatrackerTopicSearchTermMaximumCharacters} characters. Each term is matched as a literal case-insensitive substring of an RFC title or abstract, so use short noun phrases such as \`DNS over TLS\`; a sentence fragment such as \`DNS over TLS default port\` matches nothing. If the operator enabled optional full-text search, terms additionally match RFC keywords and body text. Terms are transmitted verbatim in upstream query URLs and may appear in diagnostics, errors, and upstream access logs. Never include private or user-specific details in a term, and do not send a natural-language question upstream unless it was explicitly chosen as a term.
+Inputs are \`questions\`, optional \`rfcs\`, and optional \`searchTerms\`; at least one of \`rfcs\` or \`searchTerms\` is required. Every tool's RFC identifier may be a string such as \`RFC9110\` or a bare number such as \`9110\`. Supply one to four ordered non-empty terms, each no longer than ${datatrackerTopicSearchTermMaximumCharacters} characters. Each term is matched as a literal case-insensitive substring of an RFC title or abstract, so use short noun phrases such as \`DNS over TLS\`; a sentence fragment such as \`DNS over TLS default port\` matches nothing. If the operator enabled optional full-text search, terms additionally match RFC keywords and body text. Terms are transmitted verbatim in upstream query URLs and may appear in diagnostics, errors, and upstream access logs. Never include private or user-specific details in a term, and do not send a natural-language question upstream unless it was explicitly chosen as a term.
 
 ### rfc_verify_citation
 
@@ -126,6 +126,23 @@ Research and citation results report provider input tokens and estimated input c
 const describedString = (description: string) =>
   Schema.NonEmptyString.pipe(Schema.annotate({ description }));
 
+/**
+ * RFC identifier accepted as a string such as "RFC9110" or a bare positive
+ * integer such as 9110. Models often send numbers, so integers decode to the
+ * canonical "RFC<number>" string before reaching the operation layer.
+ */
+const rfcIdentifier = (description: string) =>
+  Schema.Union([Schema.NonEmptyString, Schema.Int.check(Schema.isGreaterThan(0))]).pipe(
+    Schema.annotate({ description }),
+    Schema.decodeTo(
+      Schema.NonEmptyString,
+      SchemaTransformation.transform({
+        decode: (value) => (typeof value === "number" ? `RFC${value}` : value),
+        encode: (value) => value,
+      }),
+    ),
+  );
+
 const TopicSearchTermSchema = Schema.String.check(
   Schema.isMinLength(1),
   Schema.isMaxLength(datatrackerTopicSearchTermMaximumCharacters),
@@ -136,7 +153,7 @@ const ResearchInputSchema = Schema.Struct({
     .check(Schema.isMinLength(1), Schema.isMaxLength(retrievalPolicy.maxQuestions))
     .pipe(Schema.annotate({ description: descriptions.questions })),
   rfcs: Schema.optionalKey(
-    Schema.Array(describedString(descriptions.rfc))
+    Schema.Array(rfcIdentifier(descriptions.rfc))
       .check(Schema.isMinLength(1), Schema.isMaxLength(retrievalPolicy.maxRequestedRfcs))
       .pipe(Schema.annotate({ description: descriptions.rfcs })),
   ),
@@ -148,7 +165,7 @@ const ResearchInputSchema = Schema.Struct({
 });
 
 const CitationInputSchema = Schema.Struct({
-  rfc: describedString(descriptions.citationRfc),
+  rfc: rfcIdentifier(descriptions.citationRfc),
   claim: describedString(descriptions.claim),
   quote: describedString(descriptions.quote),
   offset: Schema.optionalKey(
@@ -157,7 +174,7 @@ const CitationInputSchema = Schema.Struct({
 });
 
 const SourceTextInputSchema = Schema.Struct({
-  rfc: describedString(descriptions.sourceRfc),
+  rfc: rfcIdentifier(descriptions.sourceRfc),
   startOffset: Schema.optionalKey(
     Schema.Natural.pipe(Schema.annotate({ description: descriptions.sourceStart })),
   ),
@@ -168,11 +185,11 @@ const SourceTextInputSchema = Schema.Struct({
 });
 
 const RfcInputSchema = Schema.Struct({
-  rfc: describedString(descriptions.cacheRfc),
+  rfc: rfcIdentifier(descriptions.cacheRfc),
 });
 
 const SourceCacheRemoveInputSchema = Schema.Struct({
-  rfc: describedString(descriptions.cacheRfc),
+  rfc: rfcIdentifier(descriptions.cacheRfc),
   confirm: Schema.Literal(true).pipe(Schema.annotate({ description: descriptions.confirm })),
 });
 

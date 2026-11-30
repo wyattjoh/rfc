@@ -316,7 +316,7 @@ describe("research rendering", () => {
       () =>
         execute(
           "render-1",
-          { questions: ["What must the client send?"], rfcs: ["RFC9110"] },
+          { questions: ["What must the client send?"], rfcs: ["RFC9110", 8707] },
           undefined,
           undefined,
           executionContext,
@@ -324,11 +324,11 @@ describe("research rendering", () => {
     );
 
     // The tool forwards the version-three request on standard input without
-    // inventing an empty searchTerms array.
+    // inventing an empty searchTerms array, with bare numbers made canonical.
     expect(JSON.parse(await Bun.file(stdinFile).text())).toEqual({
       schemaVersion: 3,
       questions: ["What must the client send?"],
-      rfcs: ["RFC9110"],
+      rfcs: ["RFC9110", "RFC8707"],
     });
     const text = result.content[0]?.text ?? "";
     expect(JSON.parse(text)).toEqual({
