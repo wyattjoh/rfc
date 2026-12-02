@@ -23,6 +23,7 @@ jobs:
       rfc_core_release_created: ${{ steps.release.outputs['packages/rfc-core--release_created'] }}
       rfc_release_created: ${{ steps.release.outputs['packages/rfc--release_created'] }}
       rfc_pi_release_created: ${{ steps.release.outputs['packages/rfc-pi--release_created'] }}
+      claude_plugin_release_created: ${{ steps.release.outputs['claude-plugin--release_created'] }}
     steps:
       - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         id: release
@@ -31,7 +32,12 @@ jobs:
 
   publish:
     needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
+    if: >-
+      ${{
+        needs.release-please.outputs.rfc_core_release_created == 'true' ||
+        needs.release-please.outputs.rfc_release_created == 'true' ||
+        needs.release-please.outputs.rfc_pi_release_created == 'true'
+      }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
