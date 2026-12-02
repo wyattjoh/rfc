@@ -61,7 +61,7 @@ Errors remain versioned JSON envelopes on standard error for both input styles.
 
 ## Install the Claude Code plugin
 
-The repository is a Claude Code marketplace containing the self-contained `claude-plugin/` directory. It bundles the RFC lookup skill and starts the latest published MCP server through `bunx`, so Bun 1.4.2 or newer must be available. The marketplace points to `claude-plugin/` rather than the monorepo root so Claude Code does not mistake the root multi-workspace `bun.lock` for the plugin's dependency lockfile. The checked-in plugin directory is generated from `.claude-plugin/plugin.json`, `.mcp.json`, and `packages/rfc-pi/skills/rfc-lookup/`; run `sh scripts/sync-claude-plugin.sh` after changing those sources:
+The repository is a Claude Code marketplace containing the self-contained `claude-plugin/` directory. It bundles the RFC lookup skill and starts the latest published MCP server through `bunx`, so Bun 1.4.2 or newer must be available. The marketplace points to `claude-plugin/` rather than the monorepo root so Claude Code does not mistake the root multi-workspace `bun.lock` for the plugin's dependency lockfile. The checked-in plugin directory is generated from `.claude-plugin/plugin.json`, `.mcp.json`, and `packages/rfc-pi/skills/rfc-lookup/`; run `bun scripts/sync-claude-plugin.ts` after changing those sources:
 
 ```sh
 claude plugin marketplace add wyattjoh/rfc
