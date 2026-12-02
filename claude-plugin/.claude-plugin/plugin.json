@@ -10,12 +10,7 @@
   "homepage": "https://github.com/wyattjoh/rfc",
   "repository": "https://github.com/wyattjoh/rfc",
   "license": "MIT",
-  "keywords": [
-    "ietf",
-    "mcp",
-    "rfc",
-    "specifications"
-  ],
+  "keywords": ["ietf", "mcp", "rfc", "specifications"],
   "userConfig": {
     "typesafe_api_key": {
       "type": "string",
