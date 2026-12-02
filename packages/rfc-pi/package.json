@@ -1,6 +1,6 @@
 {
   "name": "@wyattjoh/rfc-pi",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Native Pi extension and lookup skill for evidence-grounded IETF RFC research.",
   "keywords": [
     "ietf",
@@ -28,7 +28,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@wyattjoh/rfc": "0.6.2",
+    "@wyattjoh/rfc": "0.6.3",
     "@wyattjoh/rfc-core": "0.3.2"
   },
   "devDependencies": {

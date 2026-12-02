@@ -1,6 +1,6 @@
 {
   "name": "@wyattjoh/rfc",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "Agent-facing CLI and MCP server for evidence-grounded IETF RFC research.",
   "keywords": [
     "cli",

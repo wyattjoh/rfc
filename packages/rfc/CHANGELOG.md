@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.3](https://github.com/wyattjoh/rfc/compare/rfc-v0.6.2...rfc-v0.6.3) (2026-12-02)
+
+
+### Bug Fixes
+
+* **mcp:** accept bare numbers as RFC identifiers ([#27](https://github.com/wyattjoh/rfc/issues/27)) ([0e341ec](https://github.com/wyattjoh/rfc/commit/0e341ec38133c6180289d62b0cd1e0f4a83852c0))
+
 ## [0.6.2](https://github.com/wyattjoh/rfc/compare/rfc-v0.6.1...rfc-v0.6.2) (2026-10-22)
 
 
