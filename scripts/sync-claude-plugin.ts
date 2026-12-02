@@ -75,17 +75,17 @@ async function checkVersions(): Promise<void> {
   const requiredExtraFiles: ReleasePleaseExtraFile[] = [
     {
       type: "json",
-      path: ".claude-plugin/plugin.json",
+      path: "../.claude-plugin/plugin.json",
       jsonpath: "$.version",
     },
     {
       type: "json",
-      path: ".claude-plugin/marketplace.json",
+      path: "../.claude-plugin/marketplace.json",
       jsonpath: "$.plugins[0].version",
     },
     {
       type: "json",
-      path: join(pluginDirectory, ".claude-plugin/plugin.json"),
+      path: ".claude-plugin/plugin.json",
       jsonpath: "$.version",
     },
   ];
