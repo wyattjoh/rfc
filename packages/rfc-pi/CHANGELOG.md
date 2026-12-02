@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.5.3](https://github.com/wyattjoh/rfc/compare/rfc-pi-v0.5.2...rfc-pi-v0.5.3) (2026-12-02)
+
+
+### Bug Fixes
+
+* **mcp:** accept bare numbers as RFC identifiers ([#27](https://github.com/wyattjoh/rfc/issues/27)) ([0e341ec](https://github.com/wyattjoh/rfc/commit/0e341ec38133c6180289d62b0cd1e0f4a83852c0))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @wyattjoh/rfc bumped from 0.6.2 to 0.6.3
+
 ## [0.5.2](https://github.com/wyattjoh/rfc/compare/rfc-pi-v0.5.1...rfc-pi-v0.5.2) (2026-10-22)
 
 
