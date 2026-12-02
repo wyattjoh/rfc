@@ -61,7 +61,7 @@ Errors remain versioned JSON envelopes on standard error for both input styles.
 
 ## Install the Claude Code plugin
 
-The repository is a Claude Code marketplace containing the `rfc` plugin. The plugin bundles the RFC lookup skill and starts the latest published MCP server through `bunx`, so Bun 1.4.2 or newer must be available:
+The repository is a Claude Code marketplace containing the self-contained `claude-plugin/` directory. It bundles the RFC lookup skill and starts the latest published MCP server through `bunx`, so Bun 1.4.2 or newer must be available. The marketplace points to `claude-plugin/` rather than the monorepo root so Claude Code does not mistake the root multi-workspace `bun.lock` for the plugin's dependency lockfile. The checked-in plugin directory is generated from `.claude-plugin/plugin.json`, `.mcp.json`, and `packages/rfc-pi/skills/rfc-lookup/`; run `sh scripts/sync-claude-plugin.sh` after changing those sources:
 
 ```sh
 claude plugin marketplace add wyattjoh/rfc
@@ -73,8 +73,8 @@ Enabling the plugin prompts for your TypeSafe API key. Claude Code stores it in 
 The plugin exposes the MCP tools automatically and registers the skill as `/rfc:rfc-lookup`. For local development, validate and load the checkout directly:
 
 ```sh
-claude plugin validate . --strict
-claude --plugin-dir .
+claude plugin validate claude-plugin --strict
+claude --plugin-dir claude-plugin
 ```
 
 ## Install the Pi package
@@ -155,15 +155,16 @@ Provider endpoint overrides must use `https` outside loopback, so the credential
 
 ## Repository layout
 
-| Path                     | What it is                                                                                 |
-| ------------------------ | ------------------------------------------------------------------------------------------ |
-| `packages/rfc`           | The published CLI and MCP server                                                           |
-| `packages/rfc-core`      | The published engine: discovery, currency, retrieval, ranking, passage selection, citation |
-| `packages/rfc-pi`        | The published native Pi extension and RFC lookup skill                                     |
-| `docs/adr`               | Architecture decision records                                                              |
-| `CONTEXT.md`             | Domain vocabulary                                                                          |
-| `skills/rfc-lookup`      | Claude Code plugin link to the lookup skill published from `packages/rfc-pi`               |
-| `docs/agents`, `.claude` | Tooling for AI agents working _on_ this repository — not product documentation             |
+| Path                                | What it is                                                                                 |
+| ----------------------------------- | ------------------------------------------------------------------------------------------ |
+| `packages/rfc`                      | The published CLI and MCP server                                                           |
+| `packages/rfc-core`                 | The published engine: discovery, currency, retrieval, ranking, passage selection, citation |
+| `packages/rfc-pi`                   | The published native Pi extension and RFC lookup skill                                     |
+| `claude-plugin`                     | Self-contained Claude Code plugin, generated from the manifest, MCP config, and skill      |
+| `docs/adr`                          | Architecture decision records                                                              |
+| `CONTEXT.md`                        | Domain vocabulary                                                                          |
+| `packages/rfc-pi/skills/rfc-lookup` | Canonical RFC lookup skill, mirrored into `claude-plugin/`                                 |
+| `docs/agents`, `.claude`            | Tooling for AI agents working _on_ this repository — not product documentation             |
 
 ## Development
 
