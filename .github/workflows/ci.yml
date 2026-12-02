@@ -24,7 +24,7 @@ jobs:
       # is one, and omitting them fails the build rather than skipping tests.
       - run: bun install --frozen-lockfile
       - run: bun run format:check
-      - run: sh scripts/sync-claude-plugin.sh --check
+      - run: bun scripts/sync-claude-plugin.ts --check
       - run: bun run lint
       - run: bun run typecheck
       # Never pipe this: reading a pipeline's status hides a real failure.
