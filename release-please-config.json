@@ -19,6 +19,28 @@
       "component": "rfc-pi",
       "package-name": "@wyattjoh/rfc-pi",
       "release-type": "node"
+    },
+    "claude-plugin": {
+      "component": "rfc-plugin",
+      "package-name": "rfc-plugin",
+      "release-type": "simple",
+      "extra-files": [
+        {
+          "type": "json",
+          "path": ".claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": ".claude-plugin/marketplace.json",
+          "jsonpath": "$.plugins[0].version"
+        },
+        {
+          "type": "json",
+          "path": "claude-plugin/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        }
+      ]
     }
   }
 }

@@ -68,6 +68,8 @@ claude plugin marketplace add wyattjoh/rfc
 claude plugin install rfc@wyattjoh-rfc --scope user
 ```
 
+The Claude plugin has an independent Release Please version stream (`rfc-plugin`), combined with the npm packages in the repository's release PR. `claude-plugin/version.txt` is its version source; release PRs synchronize it with the plugin manifest, marketplace entry, and generated manifest. Claude installs it from the marketplace, so plugin-only releases do not publish an npm package.
+
 Enabling the plugin prompts for your TypeSafe API key. Claude Code stores it in the system credential store and passes it only to the MCP server process as `RFC_TYPESAFE_API_KEY`; the model never sees it. Change it later from `/plugin` → **Installed** → **Configure options**, or with `claude plugin configure rfc@wyattjoh-rfc`.
 
 The plugin exposes the MCP tools automatically and registers the skill as `/rfc:rfc-lookup`. For local development, validate and load the checkout directly:
