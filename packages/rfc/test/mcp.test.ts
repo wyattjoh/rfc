@@ -1,3 +1,5 @@
+import { mkdtemp } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, test } from "bun:test";
 import {
@@ -232,10 +234,17 @@ describe("RFC MCP agent surface", () => {
   // keychain, write their config, and go to the network. Everything else in
   // this file goes through `connect`, which injects fakes.
   test("serves the registered surface through the rfc mcp stdio subcommand", async () => {
+    const outdir = await mkdtemp(join(tmpdir(), "rfc-mcp-build-test-"));
+    const build = await Bun.build({
+      entrypoints: [join(import.meta.dir, "../src/bin.ts")],
+      outdir,
+      target: "bun",
+    });
+    expect(build.success).toBe(true);
     const client = new Client({ name: "rfc-mcp-process-test", version: "1.0.0" });
     const transport = new StdioClientTransport({
       command: process.execPath,
-      args: [join(import.meta.dir, "../src/bin.ts"), "mcp"],
+      args: [join(outdir, "bin.js"), "mcp"],
       cwd: join(import.meta.dir, "../../.."),
       stderr: "pipe",
     });
