@@ -171,6 +171,23 @@ afterEach(() => {
 });
 
 describe("rfc process protocol", () => {
+  test("starts the built CLI help command under Bun", async () => {
+    const outdir = await mkdtemp(join(tmpdir(), "rfc-cli-build-test-"));
+    const build = await Bun.build({
+      entrypoints: [join(import.meta.dir, "../src/bin.ts")],
+      outdir,
+      target: "bun",
+    });
+    expect(build.success).toBe(true);
+    const result = Bun.spawnSync([process.execPath, join(outdir, "bin.js"), "--help"], {
+      cwd: repositoryRoot,
+    });
+
+    expect(result.exitCode).toBe(0);
+    expect(result.stdout.toString()).toContain("USAGE\n  rfc <subcommand>");
+    expect(result.stderr.toString()).toBe("");
+  });
+
   test("reports the published package version", async () => {
     const manifest = (await Bun.file(join(import.meta.dir, "../package.json")).json()) as {
       readonly version: string;
