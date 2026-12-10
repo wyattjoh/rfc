@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.6.4](https://github.com/wyattjoh/rfc/compare/rfc-v0.6.3...rfc-v0.6.4) (2026-12-10)
+
+
+### Bug Fixes
+
+* **cli:** align Effect with the published RFC core ([9246393](https://github.com/wyattjoh/rfc/commit/9246393b958d44b595203bf354a905dde01c6368))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @wyattjoh/rfc-core bumped from 0.3.2 to 0.3.3
+
 ## [0.6.3](https://github.com/wyattjoh/rfc/compare/rfc-v0.6.2...rfc-v0.6.3) (2026-12-02)
 
 

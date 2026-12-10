@@ -1,6 +1,6 @@
 {
-  "packages/rfc-core": "0.3.2",
-  "packages/rfc": "0.6.3",
-  "packages/rfc-pi": "0.5.3",
+  "packages/rfc-core": "0.3.3",
+  "packages/rfc": "0.6.4",
+  "packages/rfc-pi": "0.5.4",
   "claude-plugin": "0.3.0"
 }

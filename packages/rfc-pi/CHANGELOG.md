@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.5.4](https://github.com/wyattjoh/rfc/compare/rfc-pi-v0.5.3...rfc-pi-v0.5.4) (2026-12-10)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @wyattjoh/rfc bumped from 0.6.3 to 0.6.4
+    * @wyattjoh/rfc-core bumped from 0.3.2 to 0.3.3
+
 ## [0.5.3](https://github.com/wyattjoh/rfc/compare/rfc-pi-v0.5.2...rfc-pi-v0.5.3) (2026-12-02)
 
 
