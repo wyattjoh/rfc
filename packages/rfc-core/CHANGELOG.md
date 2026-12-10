@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.3](https://github.com/wyattjoh/rfc/compare/rfc-core-v0.3.2...rfc-core-v0.3.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* **cli:** align Effect with the published RFC core ([9246393](https://github.com/wyattjoh/rfc/commit/9246393b958d44b595203bf354a905dde01c6368))
+
 ## [0.3.2](https://github.com/wyattjoh/rfc/compare/rfc-core-v0.3.1...rfc-core-v0.3.2) (2026-10-22)
 
 
