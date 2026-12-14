@@ -26,11 +26,11 @@
     "eval": "bun evals/src/cli.ts"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "1.6.1",
-    "lefthook": "^2.2.4",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
-    "typebox": "1.4.7"
+    "@earendil-works/pi-coding-agent": "1.9.1",
+    "lefthook": "^2.3.2",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "typebox": "1.4.9"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",
