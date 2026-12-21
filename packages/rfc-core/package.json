@@ -37,14 +37,14 @@
     "benchmark:topic": "bun run benchmark/topic-discovery.ts"
   },
   "dependencies": {
-    "@effect/ai-typesafe": "4.0.1",
-    "@effect/platform-node": "4.0.1",
-    "@effect/platform-node-shared": "4.0.1",
-    "effect": "4.0.1"
+    "@effect/ai-typesafe": "4.2.1",
+    "@effect/platform-node": "4.2.1",
+    "@effect/platform-node-shared": "4.2.1",
+    "effect": "4.2.1"
   },
   "devDependencies": {
     "@types/bun": "1.4.5",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "engines": {
     "bun": ">=1.4.2"
