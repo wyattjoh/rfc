@@ -42,7 +42,7 @@ bunx @wyattjoh/rfc@latest cache status RFC9110
 bunx @wyattjoh/rfc@latest costs
 ```
 
-The equivalent long flags are available, including `--question`, `--rfc`, `--claim`, and `--quote`. Pass `--format json` when a human-style invocation needs machine-readable output.
+Equivalent long flags are also available, including `--question`, `--rfc`, `--claim`, and `--quote`. Pass `--format json` when a human-style invocation needs machine-readable output.
 
 Agents and programs can send the version-three JSON protocol on standard input. Structured standard input selects JSON output by default:
 
